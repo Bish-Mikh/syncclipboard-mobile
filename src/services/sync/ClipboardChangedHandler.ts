@@ -229,18 +229,6 @@ class ClipboardChangedHandler {
 
   async handleAutoUpload(content: ClipboardContent): Promise<void> {
     const isStartupBaseline = shouldUseStartupBaseline(this.lastLocalProfileHash, 'local');
-    // Device-targeted file routing: skip files addressed to another device
-    if (content.type === 'File' && content.fileName) {
-      const targetCheck = await deviceRegistryService.shouldAcceptIncomingFile(content.fileName);
-      if (!targetCheck.accept) {
-        this.lastRemoteProfileHash = currentHash;
-        return;
-      }
-      if (targetCheck.cleanName !== content.fileName) {
-        content = { ...content, fileName: targetCheck.cleanName };
-      }
-    }
-
     const config = await configService.getConfig();
 
     const autoSync = config?.autoSync ?? false;
