@@ -1,3 +1,14 @@
+# SyncClipboard Mobile — Device-Targeted Transfer Fork (Android)
+
+An enhanced React Native / Expo fork of [Jeric-X/syncclipboard-mobile](https://github.com/Jeric-X/syncclipboard-mobile) designed to pair with [syncclipboard-device-bridge](https://github.com/Bish-Mikh/syncclipboard-device-bridge) for **device-targeted file transfers** across PC, phone, and tablet over LAN or Tailscale.
+
+## Fork Additions
+
+- **Minimal Device Picker on Android Share (`src/screens/DirectShareReceiveScreen.tsx`)**: When sharing a file from any Android app to SyncClipboard, queries the companion device registry and displays a clean dark picker showing peer devices (automatically hiding the current device with no broadcast "All" option).
+- **Device Registry & Routing Service (`src/services/device/DeviceRegistryService.ts`)**: Persists an editable device name in `AsyncStorage`, registers/queries peers on the companion DualMode IPv4/IPv6 HTTP registry (`port 5034`), and encodes/parses `__TO__<TargetDevice>__<FileName>` transfer tags.
+- **Receiver-Side Target Filtering (`src/services/sync/ClipboardChangedHandler.ts`)**: Ignores incoming files addressed to other devices and strips routing prefixes before saving locally.
+
+---
 # SyncClipboard Mobile
 
 中文 | [English](README_EN.md)
